@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Hari Pertama Sekolah - placeholder foto">
+  <rect width="200" height="200" fill="#EDE3C8"/>
+  <rect x="6" y="6" width="188" height="188" fill="none" stroke="#2E6E8E" stroke-width="2" stroke-dasharray="6 5" opacity="0.5"/>
+  <circle cx="100" cy="70" r="26" fill="none" stroke="#2E6E8E" stroke-width="5"/><path d="M55 150 Q100 95 145 150" fill="none" stroke="#2E6E8E" stroke-width="5" stroke-linecap="round"/>
+  <text x="100" y="175" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#2E6E8E" opacity="0.8">foto belum ada</text>
+</svg>

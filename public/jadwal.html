@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script>document.documentElement.classList.add('js');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Pelajaran — X PPLG 2</title>
+  <meta name="description" content="Jadwal pelajaran kelas X PPLG 2, SMK Pasundan Majalaya." />
+  <link rel="icon" href="img/logo-sekolah.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#konten">Langsung ke isi</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="brand">
+        <img src="img/logo-sekolah.svg" alt="Logo Yayasan Pasundan" class="brand__logo" width="48" height="48" />
+        <span class="brand__text">
+          <span class="brand__class">X PPLG 2</span>
+          <span class="brand__school">SMK Pasundan Majalaya</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true">☰</span></button>
+      <nav class="site-nav" id="main-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Profil</a>
+        <a href="galeri.html" class="nav-link">Galeri</a>
+        <a href="struktur.html" class="nav-link">Struktur</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="siswa.html" class="nav-link">Siswa</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten" class="page">
+    <span class="eyebrow">Jadwal pelajaran</span>
+    <h1 class="chalk-heading">Senin – Jumat</h1>
+    <p class="chalk-sub">
+      Urutan mata pelajaran tiap hari. Jam mulai dan selesai tiap periode
+      belum ditentukan, jadi kartu di bawah ini baru menampilkan urutannya
+      saja.
+    </p>
+
+    <div class="schedule-grid">
+      <article class="schedule-day reveal">
+        <div class="schedule-day__head">
+          Senin
+          <span class="schedule-day__count">3 periode</span>
+        </div>
+        <ol class="schedule-list">
+          <li><span class="num">1.</span> Seni dan Bahasa Sunda</li>
+          <li><span class="num">2.</span> Dasar-dasar dan Konsentrasi Keahlian PPLG</li>
+          <li><span class="num">3.</span> Pendidikan Pancasila</li>
+        </ol>
+      </article>
+
+      <article class="schedule-day reveal">
+        <div class="schedule-day__head">
+          Selasa
+          <span class="schedule-day__count">4 periode</span>
+        </div>
+        <ol class="schedule-list">
+          <li><span class="num">1.</span> Dasar-dasar dan Konsentrasi Keahlian PPLG</li>
+          <li><span class="num">2.</span> Pendidikan Agama dan Budi Pekerti</li>
+          <li><span class="num">3.</span> Bahasa Sunda</li>
+          <li><span class="num">4.</span> Projek IPAS</li>
+        </ol>
+      </article>
+
+      <article class="schedule-day reveal">
+        <div class="schedule-day__head">
+          Rabu
+          <span class="schedule-day__count">4 periode</span>
+        </div>
+        <ol class="schedule-list">
+          <li><span class="num">1.</span> Matematika</li>
+          <li><span class="num">2.</span> Dasar-dasar dan Konsentrasi Keahlian PPLG</li>
+          <li><span class="num">3.</span> Dasar-dasar dan Konsentrasi Keahlian PPLG</li>
+          <li><span class="num">4.</span> PJOK dan KIK</li>
+        </ol>
+      </article>
+
+      <article class="schedule-day reveal">
+        <div class="schedule-day__head">
+          Kamis
+          <span class="schedule-day__count">4 periode</span>
+        </div>
+        <ol class="schedule-list">
+          <li><span class="num">1.</span> Bahasa Inggris dan Bahasa Sunda</li>
+          <li><span class="num">2.</span> Informatika dan Pemrograman Web</li>
+          <li><span class="num">3.</span> BTQ</li>
+          <li><span class="num">4.</span> Sejarah dan PJOK</li>
+        </ol>
+      </article>
+
+      <article class="schedule-day reveal">
+        <div class="schedule-day__head">
+          Jumat
+          <span class="schedule-day__count">2 periode</span>
+        </div>
+        <ol class="schedule-list">
+          <li><span class="num">1.</span> Bahasa Indonesia</li>
+          <li><span class="num">2.</span> Informatika dan Pemrograman Web</li>
+        </ol>
+      </article>
+    </div>
+
+    <!--
+    <p class="schedule-note">
+      Sabtu dan Minggu libur. Jam mulai/selesai tiap periode dan ruang
+      kelas/lab menyusul begitu datanya ada — tinggal tambahkan di dalam
+      <code>&lt;li&gt;</code> masing-masing pada file <code>jadwal.html</code>.
+    </p>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>X PPLG 2</strong> · SMK Pasundan Majalaya · Tahun Ajaran 2026/2027</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
