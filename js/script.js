@@ -6,11 +6,25 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Ambil nama halaman dari path, dan bikin tahan terhadap "clean URL" /
+  // trailing slash yang suka diterapkan otomatis oleh hosting kayak
+  // Cloudflare Pages / Netlify (mis. "/galeri.html" bisa jadi "/galeri"
+  // atau "/galeri/"). Jadi selalu dibalikin ke bentuk "nama.html" biar
+  // gampang dicocokin ke daftar halaman.
+  function normalizePageName(pathname) {
+    var clean = pathname.split("?")[0].split("#")[0];
+    var segment = clean.split("/").filter(Boolean).pop() || "index.html";
+    if (!/\.html?$/i.test(segment)) {
+      segment += ".html";
+    }
+    return segment.toLowerCase();
+  }
+
   // ---------- highlight menu yang lagi aktif ----------
-  var current = location.pathname.split("/").pop() || "index.html";
+  var current = normalizePageName(location.pathname);
   document.querySelectorAll(".nav-link").forEach(function (link) {
     var href = link.getAttribute("href");
-    if (href === current || (current === "" && href === "index.html")) {
+    if (href === current) {
       link.setAttribute("aria-current", "page");
     }
   });
@@ -83,7 +97,7 @@
     { file: "siswa.html", label: "Siswa" }
   ];
 
-  var pageNow = current.split("?")[0].split("#")[0] || "index.html";
+  var pageNow = current;
   var pageIndex = 0;
   pages.forEach(function (p, i) {
     if (p.file === pageNow) pageIndex = i;
