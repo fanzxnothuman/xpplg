@@ -1,81 +1,111 @@
 # Website X PPLG 2 — SMK Pasundan Majalaya
 
-Website statis (HTML + CSS + JS biasa, tanpa framework, tanpa database)
-untuk profil kelas X PPLG 2. Empat halaman: Profil, Galeri, Struktur
-Organisasi, dan Jadwal Pelajaran.
+Website statis (HTML, CSS, dan JavaScript tanpa framework maupun database)
+untuk profil kelas X PPLG 2.
 
-## Isi folder
+## Struktur Folder
 
-```
-mading-kelas/
+```text
+.
 ├── README.md
-└── public/          ← semua isi folder ini yang di-deploy
-    ├── index.html    (Profil Kelas)
-    ├── galeri.html   (Galeri Foto)
-    ├── struktur.html (Struktur Organisasi)
-    ├── jadwal.html   (Jadwal Pelajaran)
-    ├── css/style.css
-    ├── js/script.js
-    └── img/          (logo + foto placeholder)
+├── index.html
+├── galeri.html
+├── struktur.html
+├── jadwal.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── img/
+    └── ...
 ```
 
-Tidak ada proses build. Tidak ada `npm install`. Tidak ada environment
-variable. Tinggal upload folder `public` apa adanya.
+## Menjalankan Project
 
-## Cara deploy ke Vercel (paling gampang, lewat browser saja)
+Karena ini website statis, tidak perlu:
 
-1. Buka [vercel.com](https://vercel.com) dan daftar/login (bisa pakai akun
-   GitHub, Google, atau email).
-2. Di dashboard, klik **Add New** → **Project**.
-3. Kalau diminta import dari Git dan belum punya repository, pilih opsi
-   upload folder secara langsung (drag-and-drop), lalu seret folder
-   `mading-kelas` (atau isi folder `public` saja) ke area upload.
-4. Saat diminta **Root Directory**, arahkan ke folder `public`.
-5. Kosongkan/biarkan default bagian **Build Command** dan
-   **Output Directory** — situs ini statis, tidak perlu proses build
-   apa-apa.
-6. Klik **Deploy**. Tunggu beberapa detik, Vercel akan kasih link
-   `https://nama-project.vercel.app` yang bisa langsung dibuka dan
-   dibagikan.
+- `npm install`
+- Build
+- Database
+- Environment Variable
 
-### Alternatif: lewat GitHub (kalau nanti mau update rutin)
+Cukup buka `index.html` di browser, atau upload seluruh isi project ke hosting.
 
-1. Buat repository baru di GitHub, upload semua isi folder ini
-   (termasuk folder `public`).
-2. Di Vercel, klik **Add New** → **Project** → **Import Git Repository**,
-   pilih repository tadi.
-3. Set **Root Directory** ke `public`, biarkan Build Command &amp;
-   Output Directory kosong/default.
-4. Klik **Deploy**. Setiap kali ada perubahan yang di-push ke GitHub,
-   Vercel otomatis deploy ulang.
+---
 
-## Alternatif hosting lain (kalau tidak pakai Vercel)
+## Deploy ke Vercel
 
-Karena situs ini murni statis, semua layanan berikut juga bisa dipakai
-dengan cara yang sama (upload folder `public`, tanpa build command):
+1. Buka https://vercel.com lalu login.
+2. Klik **Add New** → **Project**.
+3. Upload folder project ini atau import dari GitHub.
+4. Biarkan **Root Directory** di default (`/`).
+5. Biarkan **Build Command** dan **Output Directory** kosong/default.
+6. Klik **Deploy**.
 
-- **Netlify** — drag-and-drop folder `public` di
-  [app.netlify.com/drop](https://app.netlify.com/drop).
-- **GitHub Pages** — upload isi folder `public` ke branch `gh-pages`
-  atau atur di Settings → Pages pada repository.
-- **Cloudflare Pages** — sama seperti Vercel, arahkan Root Directory
-  ke `public`.
+Setelah selesai, Vercel akan memberikan URL seperti:
 
-## Cara edit konten nanti
+```text
+https://nama-project.vercel.app
+```
 
-Semua halaman adalah file `.html` biasa, bisa dibuka pakai text editor
-apa saja (Notepad, VS Code, dll):
+---
 
-- **Ganti foto galeri**: simpan foto asli ke `public/img/`, lalu di
-  `galeri.html` ganti nilai `src="img/placeholder-XX.svg"` jadi nama
-  file foto yang baru.
-- **Ganti logo**: ganti file `public/img/logo-sekolah.svg` dengan logo
-  resmi (bisa format `.svg` atau `.png`), lalu sesuaikan nama file di
-  atribut `src` pada tiap halaman kalau nama filenya beda.
-- **Isi jam pelajaran**: buka `jadwal.html`, tambahkan jam di dalam
-  `<li>` masing-masing mata pelajaran.
-- **Ganti visi &amp; misi resmi**: buka `index.html`, cari bagian
-  "Visi & misi kelas" dan timpa teksnya.
+## Deploy lewat GitHub
 
-Setelah ubah file, upload ulang / push ke GitHub — Vercel akan
-otomatis update tampilan yang online.
+1. Buat repository baru di GitHub.
+2. Upload seluruh isi project ini.
+3. Import repository tersebut di Vercel.
+4. Biarkan semua pengaturan default.
+5. Klik **Deploy**.
+
+Setiap perubahan yang di-push ke GitHub akan otomatis di-deploy ulang oleh Vercel.
+
+---
+
+## Hosting Alternatif
+
+Karena website ini sepenuhnya statis, bisa juga di-host di:
+
+- **Netlify**
+- **GitHub Pages**
+- **Cloudflare Pages**
+- Hosting biasa (cPanel, DirectAdmin, dll.)
+
+Cukup upload seluruh isi project ke folder publik (`public_html`, `www`, atau root website sesuai hosting).
+
+---
+
+## Mengedit Konten
+
+Semua halaman berupa file HTML biasa dan dapat diedit menggunakan editor apa pun.
+
+### Mengganti Foto Galeri
+
+1. Simpan foto ke folder `img/`.
+2. Buka `galeri.html`.
+3. Ubah atribut:
+
+```html
+src="img/placeholder-01.svg"
+```
+
+menjadi nama file yang diinginkan.
+
+### Mengganti Logo
+
+1. Simpan logo baru ke folder `img/`.
+2. Jika nama file berbeda, ubah atribut `src` pada semua halaman.
+
+### Mengubah Jadwal Pelajaran
+
+Buka `jadwal.html`, lalu edit isi daftar mata pelajaran dan jamnya.
+
+### Mengubah Profil, Visi, dan Misi
+
+Buka `index.html`, kemudian ubah isi teks sesuai kebutuhan.
+
+---
+
+## Lisensi
+
+Project ini dibuat untuk kebutuhan Website Kelas X PPLG 2 SMK Pasundan Majalaya.
