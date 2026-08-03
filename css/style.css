@@ -994,3 +994,136 @@ body {
     font-size: 0.95rem;
   }
 }
+
+/* ---------- foto yang bisa diklik (Pengurus Kelas & Bidang) ---------- */
+
+.org-avatar.is-clickable,
+.coord-person__avatar.is-clickable {
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+}
+
+.org-avatar.is-clickable:hover,
+.coord-person__avatar.is-clickable:hover {
+  transform: scale(1.06);
+}
+
+.org-avatar.is-clickable:focus-visible,
+.coord-person__avatar.is-clickable:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------- lightbox foto ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 22, 38, 0.86);
+}
+
+.lightbox__panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 22rem;
+  background: var(--cream);
+  border-radius: 6px;
+  padding: 1.2rem 1.2rem 1.4rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  translate: 0 14px;
+  transition: translate 0.25s var(--ease-out);
+}
+
+.lightbox.is-open .lightbox__panel {
+  translate: 0 0;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--navy);
+  color: var(--cream);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.lightbox__close:hover,
+.lightbox__close:focus-visible {
+  background: var(--marker-red);
+}
+
+.lightbox__img {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 0.3rem auto 1rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.lightbox__caption {
+  margin: 0;
+}
+
+.lightbox__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.lightbox__role {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--marker-blue);
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox__panel,
+  .org-avatar.is-clickable,
+  .coord-person__avatar.is-clickable {
+    transition: none;
+  }
+}

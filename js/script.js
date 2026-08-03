@@ -191,4 +191,110 @@
     );
     updateHeader();
   }
+  // ---------- lightbox foto (Pengurus Kelas & Koordinator Bidang) ----------
+  var avatarImgs = document.querySelectorAll(
+    ".org-avatar, .coord-person__avatar"
+  );
+
+  if (avatarImgs.length) {
+    function getPersonInfo(img) {
+      var card = img.closest(".card");
+      if (card) {
+        var roleEl = card.querySelector(".org-role");
+        var nameEl = card.querySelector("h3");
+        return {
+          name: nameEl ? nameEl.textContent.trim() : "",
+          subtitle: roleEl ? roleEl.textContent.trim() : ""
+        };
+      }
+      var person = img.closest(".coord-person");
+      if (person) {
+        var personNameEl = person.querySelector(".coord-person__name");
+        var item = img.closest(".coord-item");
+        var fieldEl = item ? item.querySelector(".coord-item__field") : null;
+        return {
+          name: personNameEl ? personNameEl.textContent.trim() : "",
+          subtitle: fieldEl
+            ? fieldEl.textContent.replace(/^\d+\.\s*/, "").trim()
+            : ""
+        };
+      }
+      return { name: (img.alt || "").replace(/^Foto\s*/i, ""), subtitle: "" };
+    }
+
+    var lightbox = document.createElement("div");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightbox.innerHTML =
+      '<div class="lightbox__backdrop"></div>' +
+      '<div class="lightbox__panel">' +
+      '<button type="button" class="lightbox__close" aria-label="Tutup">&times;</button>' +
+      '<img class="lightbox__img" src="" alt="" />' +
+      '<p class="lightbox__caption">' +
+      '<span class="lightbox__name"></span>' +
+      '<span class="lightbox__role"></span>' +
+      "</p>" +
+      "</div>";
+    document.body.appendChild(lightbox);
+
+    var lbImg = lightbox.querySelector(".lightbox__img");
+    var lbName = lightbox.querySelector(".lightbox__name");
+    var lbRole = lightbox.querySelector(".lightbox__role");
+    var lbClose = lightbox.querySelector(".lightbox__close");
+    var lastFocused = null;
+
+    function openLightbox(img) {
+      var info = getPersonInfo(img);
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbName.textContent = info.name;
+      lbRole.textContent = info.subtitle;
+      lastFocused = document.activeElement;
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-open");
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+    }
+
+    avatarImgs.forEach(function (img) {
+      var info = getPersonInfo(img);
+      img.classList.add("is-clickable");
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute(
+        "aria-label",
+        "Lihat foto " + info.name + (info.subtitle ? " — " + info.subtitle : "")
+      );
+      img.addEventListener("click", function () {
+        openLightbox(img);
+      });
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox
+      .querySelector(".lightbox__backdrop")
+      .addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+        closeLightbox();
+      }
+    });
+  }
 })();
